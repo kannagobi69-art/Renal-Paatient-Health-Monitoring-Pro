@@ -1,0 +1,2309 @@
+<!doctype html>
+<html lang="ta" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>சிறுநீரக பராமரிப்பு Pro | Kidney Care Pro</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-blue: #2563EB;
+      --primary-green: #10B981;
+      --primary-purple: #8B5CF6;
+      --primary-orange: #F59E0B;
+      --primary-red: #EF4444;
+      --primary-cyan: #06B6D4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; width: 100%; }
+
+    body {
+      background: linear-gradient(135deg, #F8F9FE 0%, #F0F4F8 100%);
+      color: #1F2937;
+      font-family: 'Noto Sans Tamil', 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-wrapper {
+      width: 100%;
+      min-height: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    /* Gradients */
+    .gradient-blue { background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%); }
+    .gradient-green { background: linear-gradient(135deg, #34D399 0%, #10B981 100%); }
+    .gradient-purple { background: linear-gradient(135deg, #A78BFA 0%, #8B5CF6 100%); }
+    .gradient-orange { background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%); }
+    .gradient-red { background: linear-gradient(135deg, #F87171 0%, #EF4444 100%); }
+    .gradient-cyan { background: linear-gradient(135deg, #22D3EE 0%, #06B6D4 100%); }
+    .gradient-pink { background: linear-gradient(135deg, #F472B6 0%, #EC4899 100%); }
+
+    /* Cards */
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+      border: 1px solid rgba(0,0,0,0.03);
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -2px rgba(0,0,0,0.05);
+      transform: translateY(-2px);
+    }
+
+    .card-compact { padding: 16px; border-radius: 16px; }
+
+    /* Tabs */
+    .tab-btn {
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+      background: transparent;
+      color: #6B7280;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover { background: rgba(59,130,246,0.08); color: var(--primary-blue); }
+    .tab-btn.active { background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%); color: white; box-shadow: 0 4px 12px rgba(37,99,235,0.3); }
+
+    /* Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 2px solid transparent;
+      background: white;
+      color: #1F2937;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      white-space: nowrap;
+    }
+
+    .chip:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.12); }
+    .chip.active { background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%); color: white; box-shadow: 0 4px 12px rgba(37,99,235,0.4); }
+    .chip-green.active { background: linear-gradient(135deg, #34D399 0%, #10B981 100%); box-shadow: 0 4px 12px rgba(16,185,129,0.4); }
+    .chip-purple.active { background: linear-gradient(135deg, #A78BFA 0%, #8B5CF6 100%); box-shadow: 0 4px 12px rgba(139,92,246,0.4); }
+    .chip-orange.active { background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%); box-shadow: 0 4px 12px rgba(245,158,11,0.4); }
+    .chip-red.active { background: linear-gradient(135deg, #F87171 0%, #EF4444 100%); box-shadow: 0 4px 12px rgba(239,68,68,0.4); }
+
+    /* Buttons */
+    .btn {
+      padding: 14px 28px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.3s ease;
+      font-family: 'Noto Sans Tamil', 'Inter', system-ui;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.15); }
+    .btn:active { transform: translateY(0); }
+    .btn-primary { background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%); color: white; }
+    .btn-success { background: linear-gradient(135deg, #34D399 0%, #10B981 100%); color: white; }
+    .btn-danger { background: linear-gradient(135deg, #F87171 0%, #EF4444 100%); color: white; }
+    .btn-secondary { background: white; color: #1F2937; border: 2px solid #E5E7EB; }
+    .btn-sm { padding: 8px 16px; font-size: 13px; border-radius: 10px; }
+
+    /* Inputs */
+    .input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #E5E7EB;
+      border-radius: 12px;
+      font-size: 15px;
+      font-family: 'Noto Sans Tamil', 'Inter', system-ui;
+      color: #1F2937;
+      background: white;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .input:focus { border-color: var(--primary-blue); box-shadow: 0 0 0 3px rgba(59,130,246,0.1); }
+    .input-sm { padding: 8px 12px; font-size: 14px; }
+    textarea.input { resize: vertical; min-height: 80px; }
+
+    /* Range */
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 4px;
+      background: #E5E7EB;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+      cursor: pointer;
+      border: 4px solid white;
+      box-shadow: 0 2px 8px rgba(37,99,235,0.4);
+    }
+
+    /* Toggle */
+    .toggle {
+      width: 52px;
+      height: 28px;
+      border-radius: 14px;
+      background: #E5E7EB;
+      position: relative;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .toggle.on { background: linear-gradient(135deg, #34D399 0%, #10B981 100%); }
+    .toggle-knob {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: white;
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      transition: transform 0.3s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .toggle.on .toggle-knob { transform: translateX(24px); }
+
+    /* Progress */
+    .progress-bar {
+      width: 100%;
+      height: 12px;
+      border-radius: 6px;
+      background: #E5E7EB;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 6px;
+      transition: width 0.4s ease, background 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-fill::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      right: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      animation: shimmer 2s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 12px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-blue { background: rgba(59,130,246,0.15); color: #2563EB; }
+    .badge-green { background: rgba(16,185,129,0.15); color: #059669; }
+    .badge-purple { background: rgba(139,92,246,0.15); color: #7C3AED; }
+    .badge-orange { background: rgba(245,158,11,0.15); color: #D97706; }
+    .badge-red { background: rgba(239,68,68,0.15); color: #DC2626; }
+
+    /* Alerts */
+    .alert {
+      padding: 16px 20px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      font-weight: 500;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      border-left: 4px solid;
+    }
+
+    .alert-danger { background: rgba(239,68,68,0.1); border-color: #EF4444; color: #DC2626; }
+    .alert-warning { background: rgba(245,158,11,0.1); border-color: #F59E0B; color: #D97706; }
+    .alert-info { background: rgba(59,130,246,0.1); border-color: #3B82F6; color: #2563EB; }
+    .alert-success { background: rgba(16,185,129,0.1); border-color: #10B981; color: #059669; }
+
+    /* Stats */
+    .stat-card {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border: 1px solid rgba(0,0,0,0.04);
+      transition: all 0.3s ease;
+    }
+
+    .stat-card:hover { transform: translateY(-4px); box-shadow: 0 8px 16px rgba(0,0,0,0.1); }
+    .stat-value {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      background: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-label { font-size: 12px; font-weight: 600; color: #6B7280; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* Profile */
+    .profile-card {
+      background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+      color: white;
+      border-radius: 24px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 24px rgba(102,126,234,0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .profile-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+    }
+
+    .profile-avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      margin-bottom: 16px;
+      border: 4px solid rgba(255,255,255,0.3);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(4px);
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.open { opacity: 1; pointer-events: auto; }
+    .modal-content {
+      background: white;
+      border-radius: 24px;
+      padding: 28px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      transform: scale(0.9);
+      transition: transform 0.3s ease;
+    }
+    .modal-overlay.open .modal-content { transform: scale(1); }
+
+    /* Checkbox */
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .checkbox-item:hover { background: rgba(59,130,246,0.05); }
+    .checkbox-item input[type="checkbox"] { cursor: pointer; width: 20px; height: 20px; accent-color: var(--primary-blue); }
+    .checkbox-item label { cursor: pointer; font-size: 14px; font-weight: 500; flex: 1; }
+
+    /* Water */
+    .water-tracker {
+      background: linear-gradient(135deg, #06B6D4 0%, #0891B2 100%);
+      border-radius: 20px;
+      padding: 24px;
+      color: white;
+      box-shadow: 0 8px 20px rgba(6,182,212,0.3);
+    }
+
+    .water-glass {
+      width: 80px;
+      height: 100px;
+      border: 3px solid white;
+      border-radius: 0 0 12px 12px;
+      position: relative;
+      background: rgba(255,255,255,0.1);
+      overflow: hidden;
+      margin: 0 auto;
+    }
+
+    .water-level {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0.6) 100%);
+      transition: height 0.5s ease;
+    }
+
+    /* Medicine card */
+    .medicine-card {
+      background: white;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+      border-left: 4px solid;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      transition: all 0.3s ease;
+    }
+    .medicine-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.1); transform: translateX(4px); }
+    .medicine-card.taken { opacity: 0.6; background: rgba(16,185,129,0.05); }
+
+    /* Appointment card */
+    .appointment-card {
+      background: white;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+      border-left: 4px solid #F59E0B;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      transition: all 0.3s ease;
+    }
+    .appointment-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+
+    /* Alarm card */
+    .alarm-card {
+      background: linear-gradient(135deg, rgba(139,92,246,0.1) 0%, rgba(124,58,237,0.05) 100%);
+      border: 2px solid rgba(139,92,246,0.2);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    /* Section */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .section-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .section-title { font-size: 18px; font-weight: 700; color: #1F2937; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      padding: 16px 28px;
+      border-radius: 16px;
+      font-size: 14px;
+      font-weight: 600;
+      z-index: 999;
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
+      max-width: 90%;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.success { background: linear-gradient(135deg, #34D399 0%, #10B981 100%); color: white; }
+    .toast.error { background: linear-gradient(135deg, #F87171 0%, #EF4444 100%); color: white; }
+    .toast.warning { background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%); color: white; }
+    .toast.info { background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%); color: white; }
+
+    /* Animation */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in { animation: fadeInUp 0.5s ease forwards; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    .pulse { animation: pulse 2s infinite; }
+
+    /* Grid */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+    @media (max-width: 768px) {
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Utility */
+    .text-gradient {
+      background: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Clinical Algorithm Chart */
+    .weight-chart {
+      background: white;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .weight-point {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--primary-blue);
+      position: absolute;
+      transform: translate(-50%, -50%);
+      border: 3px solid white;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .weight-point:hover { transform: translate(-50%, -50%) scale(1.3); }
+
+    .risk-indicator {
+      padding: 16px 20px;
+      border-radius: 16px;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 16px;
+      border: 2px solid;
+    }
+
+    .risk-normal { background: rgba(16,185,129,0.1); border-color: #10B981; color: #059669; }
+    .risk-moderate { background: rgba(245,158,11,0.1); border-color: #F59E0B; color: #D97706; }
+    .risk-high { background: rgba(239,68,68,0.1); border-color: #EF4444; color: #DC2626; }
+
+    /* Footer */
+    .footer {
+      background: linear-gradient(135deg, #1F2937 0%, #111827 100%);
+      color: white;
+      padding: 24px;
+      text-align: center;
+      margin-top: 40px;
+      border-radius: 20px 20px 0 0;
+    }
+
+    /* Time picker */
+    .time-input {
+      padding: 10px 14px;
+      border: 2px solid #E5E7EB;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: 'Inter', system-ui;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    .time-input:focus { border-color: var(--primary-blue); }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%); border-radius: 4px; }
+  </style>
+</head>
+<body class="h-full">
+  <div class="app-wrapper" id="appWrapper">
+    <div class="max-w-6xl mx-auto px-4 py-6 w-full">
+      
+      <!-- Header -->
+      <header class="animate-in mb-6">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-3">
+            <div class="section-icon gradient-blue">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                <path d="M12 4C9.5 4 7.5 6.2 7.5 9C7.5 10.5 8.2 11.8 9.2 12.6V17C9.2 17.5 9.7 18 10.2 18H13.8C14.3 18 14.8 17.5 14.8 17V12.6C15.8 11.8 16.5 10.5 16.5 9C16.5 6.2 14.5 4 12 4Z"/>
+              </svg>
+            </div>
+            <div>
+              <h1 class="text-2xl font-bold text-gradient">சிறுநீரக பராமரிப்பு Pro</h1>
+              <p class="text-xs text-gray-500" id="dateDisplay"></p>
+            </div>
+          </div>
+          <button class="btn btn-secondary btn-sm no-print" onclick="toggleLanguage()">
+            <span id="langIcon">🌐</span>
+            <span id="langToggleText">EN</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Tab Navigation -->
+      <nav class="animate-in flex gap-2 mb-6 overflow-x-auto pb-2 no-print" style="scrollbar-width: none;">
+        <button class="tab-btn" data-tab="profile" onclick="switchTab('profile')">
+          👤 <span class="lang-ta">சுயவிவரம்</span><span class="lang-en" style="display:none;">Profile</span>
+        </button>
+        <button class="tab-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">
+          📊 <span class="lang-ta">டாஷ்போர்டு</span><span class="lang-en" style="display:none;">Dashboard</span>
+        </button>
+        <button class="tab-btn" data-tab="algorithm" onclick="switchTab('algorithm')">
+          🧬 <span class="lang-ta">அல்காரிதம்</span><span class="lang-en" style="display:none;">Algorithm</span>
+        </button>
+        <button class="tab-btn" data-tab="entry" onclick="switchTab('entry')">
+          ✏️ <span class="lang-ta">பதிவு</span><span class="lang-en" style="display:none;">Entry</span>
+        </button>
+        <button class="tab-btn" data-tab="medicines" onclick="switchTab('medicines')">
+          💊 <span class="lang-ta">மருந்துகள்</span><span class="lang-en" style="display:none;">Medicines</span>
+        </button>
+        <button class="tab-btn" data-tab="water" onclick="switchTab('water')">
+          💧 <span class="lang-ta">தண்ணீர்</span><span class="lang-en" style="display:none;">Water</span>
+        </button>
+        <button class="tab-btn" data-tab="appointments" onclick="switchTab('appointments')">
+          📅 <span class="lang-ta">அப்பாயின்ட்மெண்ட்</span><span class="lang-en" style="display:none;">Schedule</span>
+        </button>
+        <button class="tab-btn" data-tab="alarms" onclick="switchTab('alarms')">
+          ⏰ <span class="lang-ta">அலாரங்கள்</span><span class="lang-en" style="display:none;">Alarms</span>
+        </button>
+        <button class="tab-btn" data-tab="history" onclick="switchTab('history')">
+          📋 <span class="lang-ta">வரலாறு</span><span class="lang-en" style="display:none;">History</span>
+        </button>
+        <button class="tab-btn" data-tab="guide" onclick="switchTab('guide')">
+          📖 <span class="lang-ta">வழிகாட்டி</span><span class="lang-en" style="display:none;">Guide</span>
+        </button>
+      </nav>
+
+      <!-- PROFILE TAB -->
+      <main id="profileView" style="display:none;">
+        <div class="animate-in">
+          <div class="profile-card" style="position:relative;">
+            <div class="flex items-start justify-between" style="position:relative; z-index:1;">
+              <div>
+                <div class="profile-avatar" id="profileAvatar">👤</div>
+                <h2 class="text-2xl font-bold mb-1" id="profileName">-</h2>
+                <p class="text-sm opacity-90" id="profileAge">-</p>
+              </div>
+              <button class="btn btn-secondary btn-sm no-print" onclick="editProfile()" style="background: rgba(255,255,255,0.25); color: white; border-color: rgba(255,255,255,0.4);">
+                ✏️ <span class="lang-ta">திருத்து</span><span class="lang-en" style="display:none;">Edit</span>
+              </button>
+            </div>
+            
+            <div class="grid-2 gap-3 mt-4" style="position:relative; z-index:1;">
+              <div style="background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); padding: 12px; border-radius: 14px;">
+                <div class="text-xs opacity-80 mb-1">
+                  <span class="lang-ta">எடை</span><span class="lang-en" style="display:none;">Weight</span>
+                </div>
+                <div class="text-xl font-bold" id="profileWeight">-</div>
+              </div>
+              <div style="background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); padding: 12px; border-radius: 14px;">
+                <div class="text-xs opacity-80 mb-1">
+                  <span class="lang-ta">உயரம்</span><span class="lang-en" style="display:none;">Height</span>
+                </div>
+                <div class="text-xl font-bold" id="profileHeight">-</div>
+              </div>
+            </div>
+            
+            <div style="background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); padding: 14px; border-radius: 14px; margin-top: 12px; position:relative; z-index:1;">
+              <div class="text-xs opacity-80 mb-2">
+                <span class="lang-ta">சிறுநீரக நோய் நிலை</span><span class="lang-en" style="display:none;">CKD Stage</span>
+              </div>
+              <div class="font-bold text-lg" id="profileCKDStage">-</div>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); padding: 14px; border-radius: 14px; margin-top: 12px; position:relative; z-index:1;">
+              <div class="text-xs opacity-80 mb-1">
+                <span class="lang-ta">டயாலிசிஸ் வகை</span><span class="lang-en" style="display:none;">Dialysis Type</span>
+              </div>
+              <div class="font-bold" id="profileDialysisType">-</div>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); padding: 14px; border-radius: 14px; margin-top: 12px; position:relative; z-index:1;" id="profileDoctorInfo">
+              <div class="text-xs opacity-80 mb-1">
+                <span class="lang-ta">மருத்துவர்</span><span class="lang-en" style="display:none;">Doctor</span>
+              </div>
+              <div class="font-bold" id="profileDoctor">-</div>
+              <div class="text-sm mt-2 opacity-90" id="profileHospital">-</div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- DASHBOARD TAB -->
+      <main id="dashboardView">
+        <div class="animate-in">
+          <!-- Quick Stats -->
+          <div class="grid-3 mb-6">
+            <div class="stat-card">
+              <div class="stat-value" id="statTotalEntries">0</div>
+              <div class="stat-label">
+                <span class="lang-ta">பதிவுகள்</span><span class="lang-en" style="display:none;">Entries</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="statMedAdherence">0%</div>
+              <div class="stat-label">
+                <span class="lang-ta">மருந்து</span><span class="lang-en" style="display:none;">Med</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="statAlerts">0</div>
+              <div class="stat-label">
+                <span class="lang-ta">எச்சரிக்கைகள்</span><span class="lang-en" style="display:none;">Alerts</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Weight Alert if any -->
+          <div id="dashWeightAlert"></div>
+
+          <!-- Today's Water -->
+          <div class="card water-tracker mb-4">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="text-lg font-bold mb-1">
+                  <span class="lang-ta">இன்றைய தண்ணீர்</span><span class="lang-en" style="display:none;">Today's Water</span>
+                </h3>
+                <p class="text-sm opacity-90">
+                  <span id="dashWaterCurrent">0</span> / <span id="dashWaterLimit">1200</span> ml
+                </p>
+              </div>
+              <div class="water-glass">
+                <div class="water-level" id="dashWaterLevel" style="height:0%;"></div>
+              </div>
+            </div>
+            <div class="progress-bar" style="background: rgba(255,255,255,0.3);">
+              <div class="progress-fill" id="dashWaterProgress" style="width:0%; background: rgba(255,255,255,0.8);"></div>
+            </div>
+          </div>
+
+          <!-- Today's Medicines -->
+          <div class="card mb-4">
+            <div class="section-header">
+              <div class="section-icon gradient-purple">💊</div>
+              <h3 class="section-title">
+                <span class="lang-ta">இன்றைய மருந்துகள்</span><span class="lang-en" style="display:none;">Today's Medicines</span>
+              </h3>
+            </div>
+            <div id="dashMedicines">
+              <p class="text-sm text-gray-500">
+                <span class="lang-ta">மருந்துகள் இல்லை</span><span class="lang-en" style="display:none;">No medicines</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Upcoming -->
+          <div class="card">
+            <div class="section-header">
+              <div class="section-icon gradient-orange">📅</div>
+              <h3 class="section-title">
+                <span class="lang-ta">வரவிருப்பவை</span><span class="lang-en" style="display:none;">Upcoming</span>
+              </h3>
+            </div>
+            <div id="dashUpcoming">
+              <p class="text-sm text-gray-500">
+                <span class="lang-ta">திட்டமிடப்பட்டவை இல்லை</span><span class="lang-en" style="display:none;">Nothing scheduled</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- CLINICAL ALGORITHM TAB -->
+      <main id="algorithmView" style="display:none;">
+        <div class="animate-in">
+          <div class="card mb-4" style="background: linear-gradient(135deg, rgba(59,130,246,0.1) 0%, rgba(139,92,246,0.05) 100%); border: 2px solid rgba(59,130,246,0.2);">
+            <div class="section-header">
+              <div class="section-icon gradient-blue">🧬</div>
+              <div>
+                <h3 class="section-title">
+                  <span class="lang-ta">மருத்துவ ரீதியாக சரிபார்க்கப்பட்ட அல்காரிதம்</span>
+                  <span class="lang-en" style="display:none;">Clinically Validated Algorithm</span>
+                </h3>
+                <p class="text-xs text-gray-600 mt-1">
+                  <span class="lang-ta">7 நாள் எடை அதிகரிப்பு விகித பகுப்பாய்வு</span>
+                  <span class="lang-en" style="display:none;">7-Day Weight Gain Rate Analysis</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Risk Indicator -->
+          <div id="riskIndicator"></div>
+
+          <!-- Weight Chart -->
+          <div class="card mb-4">
+            <h4 class="font-bold mb-4">
+              <span class="lang-ta">கடந்த 7 நாட்கள் எடை போக்கு</span>
+              <span class="lang-en" style="display:none;">7-Day Weight Trend</span>
+            </h4>
+            <div id="weightChart" style="position:relative; height:200px; border-bottom: 2px solid #E5E7EB; border-left: 2px solid #E5E7EB;">
+              <!-- Chart will be drawn here -->
+            </div>
+            <div class="text-xs text-gray-500 mt-2 text-center">
+              <span class="lang-ta">நாட்கள்</span><span class="lang-en" style="display:none;">Days</span>
+            </div>
+          </div>
+
+          <!-- Analysis Results -->
+          <div id="algorithmResults"></div>
+
+          <!-- Recommendations -->
+          <div id="algorithmRecommendations"></div>
+
+          <!-- Info -->
+          <div class="alert alert-info">
+            <span style="font-size:20px;">💡</span>
+            <div>
+              <strong class="block mb-2">
+                <span class="lang-ta">அல்காரிதம் எப்படி வேலை செய்கிறது</span>
+                <span class="lang-en" style="display:none;">How the Algorithm Works</span>
+              </strong>
+              <ul style="list-style-position: inside; line-height: 1.8; font-size:13px;">
+                <li><span class="lang-ta">கடந்த 7 நாட்கள் எடை பதிவுகளை சேகரிக்கிறது</span><span class="lang-en" style="display:none;">Collects weight entries from last 7 days</span></li>
+                <li><span class="lang-ta">தினசரி எடை அதிகரிப்பு விகிதத்தை கணக்கிடுகிறது</span><span class="lang-en" style="display:none;">Calculates daily weight gain rate</span></li>
+                <li><span class="lang-ta">&gt;2.0 kg/நாள்: அதிக ஆபத்து</span><span class="lang-en" style="display:none;">&gt;2.0 kg/day: High Risk</span></li>
+                <li><span class="lang-ta">1.0-2.0 kg/நாள்: மிதமான ஆபத்து</span><span class="lang-en" style="display:none;">1.0-2.0 kg/day: Moderate Risk</span></li>
+                <li><span class="lang-ta">&lt;1.0 kg/நாள்: சாதாரண</span><span class="lang-en" style="display:none;">&lt;1.0 kg/day: Normal</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- ENTRY TAB (simplified for length) -->
+      <main id="entryView" style="display:none;">
+        <div class="animate-in">
+          <div class="card mb-4">
+            <div class="section-header">
+              <div class="section-icon gradient-blue">✏️</div>
+              <h3 class="section-title">
+                <span class="lang-ta">பதிவு வகை</span><span class="lang-en" style="display:none;">Entry Type</span>
+              </h3>
+            </div>
+            <div class="flex gap-2 flex-wrap">
+              <span class="chip active" data-type="daily" onclick="selectEntryType('daily')">
+                🩺 <span class="lang-ta">தினசரி</span><span class="lang-en" style="display:none;">Daily</span>
+              </span>
+              <span class="chip chip-green" data-type="dialysis" onclick="selectEntryType('dialysis')">
+                💉 <span class="lang-ta">டயாலிசிஸ்</span><span class="lang-en" style="display:none;">Dialysis</span>
+              </span>
+            </div>
+          </div>
+
+          <div id="entryHealthAlerts"></div>
+
+          <div class="card mb-3">
+            <label class="block text-sm font-semibold mb-2 text-gray-700">
+              <span class="lang-ta">எடை (கிலோ)</span><span class="lang-en" style="display:none;">Weight (kg)</span>
+            </label>
+            <input type="number" id="weightInput" class="input" placeholder="எ.கா: 72.5" step="0.1" min="20" max="300">
+          </div>
+
+          <div class="card mb-3">
+            <label class="block text-sm font-semibold mb-2 text-gray-700">
+              <span class="lang-ta">இரத்த அழுத்தம் (mmHg)</span><span class="lang-en" style="display:none;">Blood Pressure (mmHg)</span>
+            </label>
+            <div class="grid-2">
+              <input type="number" id="bpSystolic" class="input input-sm" placeholder="Systolic" min="60" max="250">
+              <input type="number" id="bpDiastolic" class="input input-sm" placeholder="Diastolic" min="40" max="150">
+            </div>
+            <div id="bpAlert" class="mt-2" style="display:none;"></div>
+          </div>
+
+          <div class="mt-6">
+            <button class="btn btn-primary" style="width:100%;" onclick="submitEntry()">
+              💾 <span class="lang-ta">பதிவை சேமிக்கவும்</span><span class="lang-en" style="display:none;">Save Entry</span>
+            </button>
+          </div>
+        </div>
+      </main>
+
+      <!-- MEDICINES TAB -->
+      <main id="medicinesView" style="display:none;">
+        <div class="animate-in">
+          <div class="card mb-4">
+            <button class="btn btn-primary" style="width:100%;" onclick="showAddMedicineModal()">
+              ➕ <span class="lang-ta">புதிய மருந்து சேர்க்கவும்</span><span class="lang-en" style="display:none;">Add New Medicine</span>
+            </button>
+          </div>
+
+          <div id="medicinesList"></div>
+        </div>
+      </main>
+
+      <!-- WATER TAB -->
+      <main id="waterView" style="display:none;">
+        <div class="animate-in">
+          <div class="water-tracker mb-4">
+            <div class="text-center mb-4">
+              <div class="water-glass mx-auto mb-4" style="width:120px; height:150px;">
+                <div class="water-level" id="waterLevel" style="height:0%;"></div>
+              </div>
+              <h2 class="text-3xl font-bold mb-2">
+                <span id="waterCurrent">0</span> ml
+              </h2>
+              <p class="opacity-90">
+                <span class="lang-ta">வரம்பு:</span><span class="lang-en" style="display:none;">Limit:</span>
+                <span id="waterLimit">1200</span> ml
+              </p>
+            </div>
+            
+            <div class="progress-bar mb-4" style="background: rgba(255,255,255,0.3); height:16px;">
+              <div class="progress-fill" id="waterProgress" style="width:0%; background: rgba(255,255,255,0.9);"></div>
+            </div>
+
+            <div class="grid-2 gap-2 mb-4">
+              <button class="btn btn-secondary" onclick="addWater(50)" style="background:rgba(255,255,255,0.25); border:none; color:white;">+50ml</button>
+              <button class="btn btn-secondary" onclick="addWater(100)" style="background:rgba(255,255,255,0.25); border:none; color:white;">+100ml</button>
+              <button class="btn btn-secondary" onclick="addWater(200)" style="background:rgba(255,255,255,0.25); border:none; color:white;">+200ml</button>
+              <button class="btn btn-secondary" onclick="addWater(250)" style="background:rgba(255,255,255,0.25); border:none; color:white;">+250ml</button>
+            </div>
+
+            <div class="flex gap-2">
+              <input type="number" id="customWaterInput" class="input flex-1" placeholder="Custom" style="background:rgba(255,255,255,0.9);">
+              <button class="btn btn-success" onclick="addWaterCustom()">
+                <span class="lang-ta">சேர்</span><span class="lang-en" style="display:none;">Add</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-lg font-bold">
+                <span class="lang-ta">இன்றைய வரலாறு</span><span class="lang-en" style="display:none;">Today's Log</span>
+              </h3>
+              <button class="btn btn-danger btn-sm" onclick="resetWater()">
+                🔄 <span class="lang-ta">மீட்டமை</span><span class="lang-en" style="display:none;">Reset</span>
+              </button>
+            </div>
+            <div id="waterHistory"></div>
+          </div>
+        </div>
+      </main>
+
+      <!-- APPOINTMENTS TAB -->
+      <main id="appointmentsView" style="display:none;">
+        <div class="animate-in">
+          <div class="card mb-4">
+            <button class="btn btn-primary" style="width:100%;" onclick="showAddAppointmentModal()">
+              ➕ <span class="lang-ta">புதிய அப்பாயின்ட்மெண்ட்</span><span class="lang-en" style="display:none;">Add Appointment</span>
+            </button>
+          </div>
+
+          <div id="appointmentsList"></div>
+        </div>
+      </main>
+
+      <!-- ALARMS TAB -->
+      <main id="alarmsView" style="display:none;">
+        <div class="animate-in">
+          <div class="card mb-4">
+            <button class="btn btn-primary" style="width:100%;" onclick="showAddAlarmModal()">
+              ➕ <span class="lang-ta">புதிய அலாரம்</span><span class="lang-en" style="display:none;">Add Alarm</span>
+            </button>
+          </div>
+
+          <div class="card mb-4">
+            <h3 class="text-lg font-bold mb-4">
+              <span class="lang-ta">பரிந்துரைக்கப்பட்ட அலாரங்கள்</span><span class="lang-en" style="display:none;">Recommended Alarms</span>
+            </h3>
+            
+            <div class="alarm-card mb-3">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="text-2xl">⚖️</div>
+                  <div>
+                    <div class="font-bold">
+                      <span class="lang-ta">காலை எடை சோதனை</span><span class="lang-en" style="display:none;">Morning Weight</span>
+                    </div>
+                    <div class="text-sm text-gray-500">06:00 AM</div>
+                  </div>
+                </div>
+                <div class="toggle on" id="alarmWeight" onclick="toggleAlarm('weight')">
+                  <div class="toggle-knob"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="alarm-card mb-3">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="text-2xl">💧</div>
+                  <div>
+                    <div class="font-bold">
+                      <span class="lang-ta">தண்ணீர் நினைவூட்டல்</span><span class="lang-en" style="display:none;">Water Reminder</span>
+                    </div>
+                    <div class="text-sm text-gray-500">
+                      <span class="lang-ta">ஒவ்வொரு 2 மணி</span><span class="lang-en" style="display:none;">Every 2 hours</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="toggle on" id="alarmWater" onclick="toggleAlarm('water')">
+                  <div class="toggle-knob"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="text-lg font-bold mb-4">
+              <span class="lang-ta">தனிப்பயன் அலாரங்கள்</span><span class="lang-en" style="display:none;">Custom Alarms</span>
+            </h3>
+            <div id="customAlarmsList"></div>
+          </div>
+        </div>
+      </main>
+
+      <!-- HISTORY TAB -->
+      <main id="historyView" style="display:none;">
+        <div class="animate-in">
+          <div class="card mb-4">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-lg font-bold">
+                <span class="lang-ta">பதிவுகள்</span><span class="lang-en" style="display:none;">Entries</span>
+              </h3>
+              <button class="btn btn-secondary btn-sm" onclick="exportData()">
+                📄 <span class="lang-ta">ஏற்றுமதி</span><span class="lang-en" style="display:none;">Export</span>
+              </button>
+            </div>
+            
+            <div class="flex gap-2 flex-wrap">
+              <span class="chip active" data-filter="all" onclick="filterHistory('all',this)">
+                <span class="lang-ta">அனைத்தும்</span><span class="lang-en" style="display:none;">All</span>
+              </span>
+              <span class="chip" data-filter="daily" onclick="filterHistory('daily',this)">
+                <span class="lang-ta">தினசரி</span><span class="lang-en" style="display:none;">Daily</span>
+              </span>
+            </div>
+          </div>
+
+          <div id="historyList"></div>
+        </div>
+      </main>
+
+      <!-- GUIDE TAB -->
+      <main id="guideView" style="display:none;">
+        <div class="animate-in">
+          <div class="card" style="background:rgba(16,185,129,0.1); border:2px solid rgba(16,185,129,0.2);">
+            <div class="section-header">
+              <div class="section-icon gradient-green">✅</div>
+              <h3 class="section-title">
+                <span class="lang-ta">பாதுகாப்பான உணவுகள்</span><span class="lang-en" style="display:none;">Safe Foods</span>
+              </h3>
+            </div>
+            <div class="text-sm" style="line-height:1.9;">
+              <div class="mb-2">🍎 <span class="lang-ta">ஆப்பிள், திராட்சை</span><span class="lang-en" style="display:none;">Apple, Grapes</span></div>
+              <div class="mb-2">🍚 <span class="lang-ta">வெள்ளை அரிசி, இட்லி</span><span class="lang-en" style="display:none;">White Rice, Idli</span></div>
+              <div class="mb-2">🥬 <span class="lang-ta">முட்டைகோஸ், பீன்ஸ்</span><span class="lang-en" style="display:none;">Cabbage, Beans</span></div>
+            </div>
+          </div>
+
+          <div class="card mt-4" style="background:rgba(245,158,11,0.1); border:2px solid rgba(245,158,11,0.2);">
+            <div class="section-header">
+              <div class="section-icon gradient-orange">⚠️</div>
+              <h3 class="section-title">
+                <span class="lang-ta">கட்டுப்படுத்த வேண்டியவை</span><span class="lang-en" style="display:none;">Limit</span>
+              </h3>
+            </div>
+            <div class="text-sm" style="line-height:1.9;">
+              <div class="mb-2">🥥 <span class="lang-ta">இளநீர் - மிக அதிகம்!</span><span class="lang-en" style="display:none;">Coconut water</span></div>
+              <div class="mb-2">🍌 <span class="lang-ta">வாழைப்பழம்</span><span class="lang-en" style="display:none;">Banana</span></div>
+            </div>
+          </div>
+
+          <div class="card mt-4" style="background:rgba(239,68,68,0.1); border:2px solid rgba(239,68,68,0.2);">
+            <div class="section-header">
+              <div class="section-icon gradient-red">🚫</div>
+              <h3 class="section-title">
+                <span class="lang-ta">தவிர்க்க வேண்டியவை</span><span class="lang-en" style="display:none;">Avoid</span>
+              </h3>
+            </div>
+            <div class="text-sm" style="line-height:1.9;">
+              <div class="mb-2">🥒 <span class="lang-ta">ஊறுகாய், வத்தல்</span><span class="lang-en" style="display:none;">Pickles</span></div>
+              <div class="mb-2">🫓 <span class="lang-ta">அப்பளம்</span><span class="lang-en" style="display:none;">Papad</span></div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="mb-2">
+          <div class="text-xl font-bold mb-1">சிறுநீரக பராமரிப்பு Pro</div>
+          <div class="text-sm opacity-75">Professional Kidney Care Management System</div>
+        </div>
+        <div class="text-sm mt-4 opacity-90">
+          <span class="lang-ta">தயாரித்தவர்:</span><span class="lang-en" style="display:none;">Prepared by:</span>
+          <strong> K. KANNAN, MSc Nursing</strong>
+        </div>
+        <div class="text-xs mt-2 opacity-60">
+          © 2026 All Rights Reserved
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- MODALS -->
+  
+  <!-- Profile Modal -->
+  <div class="modal-overlay" id="profileModal" onclick="closeModal('profileModal', event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-2xl font-bold text-gradient">
+          <span class="lang-ta">சுயவிவரம்</span><span class="lang-en" style="display:none;">Profile</span>
+        </h2>
+        <button onclick="closeModal('profileModal')" class="text-3xl text-gray-400">&times;</button>
+      </div>
+      
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-semibold mb-2">
+            <span class="lang-ta">பெயர்</span><span class="lang-en" style="display:none;">Name</span>
+          </label>
+          <input type="text" id="patientName" class="input" placeholder="Your name">
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label class="block text-sm font-semibold mb-2">
+              <span class="lang-ta">வயது</span><span class="lang-en" style="display:none;">Age</span>
+            </label>
+            <input type="number" id="patientAge" class="input">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-2">
+              <span class="lang-ta">பாலினம்</span><span class="lang-en" style="display:none;">Gender</span>
+            </label>
+            <select id="patientGender" class="input">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label class="block text-sm font-semibold mb-2">
+              <span class="lang-ta">எடை (kg)</span><span class="lang-en" style="display:none;">Weight (kg)</span>
+            </label>
+            <input type="number" id="patientWeight" class="input">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-2">
+              <span class="lang-ta">உயரம் (cm)</span><span class="lang-en" style="display:none;">Height (cm)</span>
+            </label>
+            <input type="number" id="patientHeight" class="input">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-2">CKD Stage</label>
+          <div class="flex gap-2 flex-wrap">
+            <span class="chip" data-stage="1" onclick="selectCKDStage('1',this)">1</span>
+            <span class="chip" data-stage="2" onclick="selectCKDStage('2',this)">2</span>
+            <span class="chip" data-stage="3" onclick="selectCKDStage('3',this)">3</span>
+            <span class="chip active chip-orange" data-stage="4" onclick="selectCKDStage('4',this)">4</span>
+            <span class="chip chip-red" data-stage="5" onclick="selectCKDStage('5',this)">5</span>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-2">
+            <span class="lang-ta">டயாலிசிஸ்</span><span class="lang-en" style="display:none;">Dialysis</span>
+          </label>
+          <div class="flex gap-2 flex-wrap">
+            <span class="chip active chip-green" data-dialysis="hd" onclick="selectDialysisType('hd',this)">
+              <span class="lang-ta">ஹீமோடயாலிசிஸ்</span><span class="lang-en" style="display:none;">Hemodialysis</span>
+            </span>
+            <span class="chip chip-purple" data-dialysis="pd" onclick="selectDialysisType('pd',this)">
+              <span class="lang-ta">பெரிட்டோனியல்</span><span class="lang-en" style="display:none;">Peritoneal</span>
+            </span>
+            <span class="chip" data-dialysis="none" onclick="selectDialysisType('none',this)">
+              <span class="lang-ta">இல்லை</span><span class="lang-en" style="display:none;">None</span>
+            </span>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-2">
+            <span class="lang-ta">மருத்துவர்</span><span class="lang-en" style="display:none;">Doctor</span>
+          </label>
+          <input type="text" id="doctorName" class="input">
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-2">
+            <span class="lang-ta">மருத்துவமனை</span><span class="lang-en" style="display:none;">Hospital</span>
+          </label>
+          <input type="text" id="hospitalName" class="input">
+        </div>
+
+        <button class="btn btn-primary" style="width:100%;" onclick="saveProfile()">
+          💾 <span class="lang-ta">சேமிக்கவும்</span><span class="lang-en" style="display:none;">Save</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Medicine Modal -->
+  <div class="modal-overlay" id="medicineModal" onclick="closeModal('medicineModal', event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-2xl font-bold text-gradient">
+          <span class="lang-ta">மருந்து சேர்க்கவும்</span><span class="lang-en" style="display:none;">Add Medicine</span>
+        </h2>
+        <button onclick="closeModal('medicineModal')" class="text-3xl text-gray-400">&times;</button>
+      </div>
+      
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-semibold mb-2">
+            <span class="lang-ta">மருந்து பெயர்</span><span class="lang-en" style="display:none;">Medicine Name</span>
+          </label>
+          <input type="text" id="medicineName" class="input" placeholder="e.g., Calcium Carbonate">
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-2">
+            <span class="lang-ta">அளவு</span><span class="lang-en" style="display:none;">Dosage</span>
+          </label>
+          <input type="text" id="medicineDosage" class="input" placeholder="e.g., 500mg">
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-2">
+            <span class="lang-ta">அதிர்வெண்</span><span class="lang-en" style="display:none;">Frequency</span>
+          </label>
+          <select id="medicineFrequency" class="input">
+            <option value="once_daily">Once Daily</option>
+            <option value="twice_daily">Twice Daily</option>
+            <option value="three_times" selected>Three Times Daily</option>
+            <option value="with_meals">With Meals</option>
+            <option value="before_meals">Before Meals</option>
+            <option value="with_dialysis">With Dialysis</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-2">
+            <span class="lang-ta">நேரம்</span><span class="lang-en" style="display:none;">Times</span>
+          </label>
+          <div id="medicineTimes" class="space-y-2">
+            <input type="time" class="time-input" value="08:00" style="width:100%;">
+            <input type="time" class="time-input" value="13:00" style="width:100%;">
+            <input type="time" class="time-input" value="20:00" style="width:100%;">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-2">
+            <span class="lang-ta">குறிப்புகள்</span><span class="lang-en" style="display:none;">Instructions</span>
+          </label>
+          <textarea id="medicineNotes" class="input" placeholder="e.g., Take with food"></textarea>
+        </div>
+
+        <button class="btn btn-primary" style="width:100%;" onclick="saveMedicine()">
+          ✓ <span class="lang-ta">சேமிக்கவும்</span><span class="lang-en" style="display:none;">Save Medicine</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Appointment Modal -->
+  <div class="modal-overlay" id="appointmentModal" onclick="closeModal('appointmentModal', event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-2xl font-bold text-gradient">
+          <span class="lang-ta">அப்பாயின்ட்மெண்ட் சேர்க்கவும்</span><span class="lang-en" style="display:none;">Add Appointment</span>
+        </h2>
+        <button onclick="closeModal('appointmentModal')" class="text-3xl text-gray-400">&times;</button>
+      </div>
+      
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-semibold mb-2">
+            <span class="lang-ta">வகை</span><span class="lang-en" style="display:none;">Type</span>
+          </label>
+          <select id="appointmentType" class="input">
+            <option value="doctor">Doctor Visit</option>
+            <option value="dialysis">Dialysis Session</option>
+            <option value="lab">Lab Test</option>
+            <option value="review">Review</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-2">
+            <span class="lang-ta">தேதி</span><span class="lang-en" style="display:none;">Date</span>
+          </label>
+          <input type="date" id="appointmentDate" class="input">
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-2">
+            <span class="lang-ta">நேரம்</span><span class="lang-en" style="display:none;">Time</span>
+          </label>
+          <input type="time" id="appointmentTime" class="input">
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-2">
+            <span class="lang-ta">இடம்</span><span class="lang-en" style="display:none;">Location</span>
+          </label>
+          <input type="text" id="appointmentLocation" class="input" placeholder="Hospital/Clinic">
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-2">
+            <span class="lang-ta">குறிப்புகள்</span><span class="lang-en" style="display:none;">Notes</span>
+          </label>
+          <textarea id="appointmentNotes" class="input"></textarea>
+        </div>
+
+        <button class="btn btn-primary" style="width:100%;" onclick="saveAppointment()">
+          ✓ <span class="lang-ta">சேமிக்கவும்</span><span class="lang-en" style="display:none;">Save</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Alarm Modal -->
+  <div class="modal-overlay" id="alarmModal" onclick="closeModal('alarmModal', event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-2xl font-bold text-gradient">
+          <span class="lang-ta">அலாரம் சேர்க்கவும்</span><span class="lang-en" style="display:none;">Add Alarm</span>
+        </h2>
+        <button onclick="closeModal('alarmModal')" class="text-3xl text-gray-400">&times;</button>
+      </div>
+      
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm font-semibold mb-2">
+            <span class="lang-ta">அலாரம் பெயர்</span><span class="lang-en" style="display:none;">Alarm Name</span>
+          </label>
+          <input type="text" id="alarmName" class="input" placeholder="e.g., Evening Walk">
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-2">
+            <span class="lang-ta">நேரம்</span><span class="lang-en" style="display:none;">Time</span>
+          </label>
+          <input type="time" id="alarmTime" class="input">
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-2">
+            <span class="lang-ta">மீண்டும் செய்யவும்</span><span class="lang-en" style="display:none;">Repeat</span>
+          </label>
+          <select id="alarmRepeat" class="input">
+            <option value="daily">Daily</option>
+            <option value="weekdays">Weekdays</option>
+            <option value="weekends">Weekends</option>
+            <option value="custom">Custom</option>
+          </select>
+        </div>
+
+        <button class="btn btn-primary" style="width:100%;" onclick="saveAlarm()">
+          ✓ <span class="lang-ta">சேமிக்கவும்</span><span class="lang-en" style="display:none;">Save</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ==================== STATE ====================
+    let currentLang = 'ta';
+    let currentTab = 'dashboard';
+    let currentEntryType = 'daily';
+    let historyFilter = 'all';
+    
+    let patientProfile = {
+      name: '',
+      age: '',
+      gender: 'male',
+      weight: '',
+      height: '',
+      ckdStage: '4',
+      dialysisType: 'hd',
+      doctor: '',
+      hospital: ''
+    };
+
+    let allEntries = [];
+    let medicines = [];
+    let appointments = [];
+    let customAlarms = [];
+    let waterData = {
+      limit: 1200,
+      current: 0,
+      history: [],
+      lastReset: new Date().toDateString()
+    };
+
+    let alarmsEnabled = {
+      weight: true,
+      water: true,
+      meds: true
+    };
+
+    // ==================== INIT ====================
+    function init() {
+      loadData();
+      setDate();
+      checkWaterReset();
+      updateDashboard();
+      runWeightAlgorithm();
+      
+      if (!patientProfile.name) {
+        setTimeout(() => {
+          switchTab('profile');
+          editProfile();
+          showToast(currentLang === 'ta' ? 'முதலில் உங்கள் விவரங்களை பூர்த்தி செய்யவும்' : 'Complete your profile first', 'info');
+        }, 500);
+      }
+
+      document.getElementById('bpSystolic').addEventListener('input', checkBP);
+      document.getElementById('bpDiastolic').addEventListener('input', checkBP);
+
+      if ('Notification' in window) {
+        Notification.requestPermission();
+      }
+    }
+
+    // ==================== DATE ====================
+    function setDate() {
+      const d = new Date();
+      const ta = d.toLocaleDateString('ta-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      const en = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+      document.getElementById('dateDisplay').textContent = currentLang === 'ta' ? ta : en;
+    }
+
+    // ==================== LANGUAGE ====================
+    function toggleLanguage() {
+      currentLang = currentLang === 'ta' ? 'en' : 'ta';
+      document.getElementById('langToggleText').textContent = currentLang === 'ta' ? 'EN' : 'த';
+      
+      document.querySelectorAll('.lang-ta').forEach(el => el.style.display = currentLang === 'ta' ? '' : 'none');
+      document.querySelectorAll('.lang-en').forEach(el => el.style.display = currentLang === 'en' ? '' : 'none');
+      
+      setDate();
+      updateDashboard();
+      runWeightAlgorithm();
+    }
+
+    // ==================== TAB SWITCHING ====================
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tab);
+      });
+      
+      const views = ['profileView', 'dashboardView', 'algorithmView', 'entryView', 'medicinesView', 'waterView', 'appointmentsView', 'alarmsView', 'historyView', 'guideView'];
+      views.forEach(v => {
+        document.getElementById(v).style.display = v === tab + 'View' ? '' : 'none';
+      });
+      
+      if (tab === 'dashboard') updateDashboard();
+      if (tab === 'profile') updateProfileDisplay();
+      if (tab === 'algorithm') runWeightAlgorithm();
+      if (tab === 'history') renderHistory();
+      if (tab === 'medicines') renderMedicines();
+      if (tab === 'water') updateWaterDisplay();
+      if (tab === 'appointments') renderAppointments();
+      if (tab === 'alarms') renderAlarms();
+    }
+
+    // ==================== CLINICAL ALGORITHM ====================
+    function runWeightAlgorithm() {
+      const now = new Date();
+      const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+      
+      // Get weight entries from last 7 days
+      const weightEntries = allEntries
+        .filter(e => e.weight > 0 && new Date(e.timestamp) >= sevenDaysAgo)
+        .sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+
+      if (weightEntries.length < 2) {
+        document.getElementById('riskIndicator').innerHTML = `
+          <div class="alert alert-info">
+            <span style="font-size:20px;">📊</span>
+            <div>
+              <strong class="lang-ta">போதுமான தரவு இல்லை</strong><strong class="lang-en" style="display:none;">Insufficient Data</strong><br>
+              <span class="text-sm lang-ta">குறைந்தது 2 எடை பதிவுகள் தேவை</span>
+              <span class="text-sm lang-en" style="display:none;">Need at least 2 weight entries in 7 days</span>
+            </div>
+          </div>
+        `;
+        document.getElementById('algorithmResults').innerHTML = '';
+        document.getElementById('algorithmRecommendations').innerHTML = '';
+        drawWeightChart(weightEntries);
+        return;
+      }
+
+      // Calculate weight gain rate
+      const firstWeight = weightEntries[0].weight;
+      const lastWeight = weightEntries[weightEntries.length - 1].weight;
+      const totalGain = lastWeight - firstWeight;
+      const days = (new Date(weightEntries[weightEntries.length - 1].timestamp) - new Date(weightEntries[0].timestamp)) / (1000 * 60 * 60 * 24);
+      const gainPerDay = days > 0 ? totalGain / days : 0;
+
+      // Determine risk level
+      let riskLevel, riskClass, riskIcon;
+      if (Math.abs(gainPerDay) >= 2.0) {
+        riskLevel = currentLang === 'ta' ? 'அதிக ஆபத்து' : 'HIGH RISK';
+        riskClass = 'risk-high';
+        riskIcon = '🚨';
+      } else if (Math.abs(gainPerDay) >= 1.0) {
+        riskLevel = currentLang === 'ta' ? 'மிதமான ஆபத்து' : 'MODERATE RISK';
+        riskClass = 'risk-moderate';
+        riskIcon = '⚠️';
+      } else {
+        riskLevel = currentLang === 'ta' ? 'சாதாரண' : 'NORMAL';
+        riskClass = 'risk-normal';
+        riskIcon = '✅';
+      }
+
+      // Display risk indicator
+      document.getElementById('riskIndicator').innerHTML = `
+        <div class="risk-indicator ${riskClass}">
+          <div style="font-size:32px; margin-bottom:8px;">${riskIcon}</div>
+          <div style="font-size:20px; font-weight:800;">${riskLevel}</div>
+          <div style="font-size:14px; margin-top:4px; opacity:0.8;">
+            <span class="lang-ta">எடை அதிகரிப்பு விகிதம்: ${Math.abs(gainPerDay).toFixed(2)} kg/நாள்</span>
+            <span class="lang-en" style="display:none;">Weight Gain Rate: ${Math.abs(gainPerDay).toFixed(2)} kg/day</span>
+          </div>
+        </div>
+      `;
+
+      // Analysis results
+      document.getElementById('algorithmResults').innerHTML = `
+        <div class="card mb-4">
+          <h4 class="font-bold mb-3">
+            <span class="lang-ta">பகுப்பாய்வு முடிவுகள்</span>
+            <span class="lang-en" style="display:none;">Analysis Results</span>
+          </h4>
+          <div class="space-y-2 text-sm">
+            <div class="flex justify-between py-2 border-b">
+              <span class="lang-ta">ஆரம்ப எடை</span><span class="lang-en" style="display:none;">Initial Weight</span>
+              <strong>${firstWeight.toFixed(1)} kg</strong>
+            </div>
+            <div class="flex justify-between py-2 border-b">
+              <span class="lang-ta">தற்போதைய எடை</span><span class="lang-en" style="display:none;">Current Weight</span>
+              <strong>${lastWeight.toFixed(1)} kg</strong>
+            </div>
+            <div class="flex justify-between py-2 border-b">
+              <span class="lang-ta">மொத்த மாற்றம்</span><span class="lang-en" style="display:none;">Total Change</span>
+              <strong style="color:${totalGain > 0 ? '#EF4444' : '#10B981'};">${totalGain > 0 ? '+' : ''}${totalGain.toFixed(1)} kg</strong>
+            </div>
+            <div class="flex justify-between py-2 border-b">
+              <span class="lang-ta">பகுப்பாய்வு காலம்</span><span class="lang-en" style="display:none;">Period</span>
+              <strong>${days.toFixed(0)} <span class="lang-ta">நாட்கள்</span><span class="lang-en" style="display:none;">days</span></strong>
+            </div>
+            <div class="flex justify-between py-2">
+              <span class="lang-ta">தினசரி விகிதம்</span><span class="lang-en" style="display:none;">Daily Rate</span>
+              <strong style="color:${Math.abs(gainPerDay) >= 2 ? '#EF4444' : Math.abs(gainPerDay) >= 1 ? '#F59E0B' : '#10B981'};">
+                ${gainPerDay > 0 ? '+' : ''}${gainPerDay.toFixed(2)} kg/day
+              </strong>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Recommendations
+      let recommendations = [];
+      if (Math.abs(gainPerDay) >= 2.0) {
+        recommendations = [
+          currentLang === 'ta' ? '🚨 உடனடியாக உங்கள் மருத்துவரை தொடர்பு கொள்ளவும்' : '🚨 Contact your doctor immediately',
+          currentLang === 'ta' ? '💊 மருந்து அளவை சரிபார்க்கவும்' : '💊 Check medication dosage',
+          currentLang === 'ta' ? '💧 திரவ உட்கொள்ளலை கடுமையாக கட்டுப்படுத்தவும்' : '💧 Strictly limit fluid intake',
+          currentLang === 'ta' ? '🧂 உப்பு உட்கொள்ளலை குறைக்கவும்' : '🧂 Reduce salt intake',
+          currentLang === 'ta' ? '⚠️ வீக்கம் மற்றும் மூச்சுத் திணறலை கண்காணிக்கவும்' : '⚠️ Monitor swelling and breathlessness'
+        ];
+      } else if (Math.abs(gainPerDay) >= 1.0) {
+        recommendations = [
+          currentLang === 'ta' ? '⚠️ அடுத்த நியமிக்கப்பட்ட பரிசோதனையில் மருத்துவரிடம் பேசவும்' : '⚠️ Discuss with doctor at next visit',
+          currentLang === 'ta' ? '💧 திரவ வரம்பை கவனமாக பின்பற்றவும்' : '💧 Carefully follow fluid limit',
+          currentLang === 'ta' ? '🧂 உப்பு குறைவான உணவை தொடரவும்' : '🧂 Continue low-salt diet',
+          currentLang === 'ta' ? '⚖️ தினமும் ஒரே நேரத்தில் எடையை சரிபார்க்கவும்' : '⚖️ Weigh daily at same time',
+          currentLang === 'ta' ? '📝 வீக்கம் மற்றும் அறிகுறிகளை பதிவு செய்யவும்' : '📝 Log swelling and symptoms'
+        ];
+      } else {
+        recommendations = [
+          currentLang === 'ta' ? '✅ நல்ல வேலை! தற்போதைய நடைமுறையை தொடரவும்' : '✅ Good job! Continue current routine',
+          currentLang === 'ta' ? '💧 திரவ மேலாண்மை நன்றாக உள்ளது' : '💧 Fluid management is good',
+          currentLang === 'ta' ? '🧂 உப்பு கட்டுப்பாடு பயனுள்ளதாக இருக்கிறது' : '🧂 Salt restriction is effective',
+          currentLang === 'ta' ? '⚖️ தினசரி எடை கண்காணிப்பை தொடரவும்' : '⚖️ Continue daily weight monitoring',
+          currentLang === 'ta' ? '💊 மருந்து ஒழுங்குமுறையை பராமரிக்கவும்' : '💊 Maintain medication adherence'
+        ];
+      }
+
+      document.getElementById('algorithmRecommendations').innerHTML = `
+        <div class="card">
+          <h4 class="font-bold mb-3">
+            <span class="lang-ta">பரிந்துரைகள்</span>
+            <span class="lang-en" style="display:none;">Recommendations</span>
+          </h4>
+          <ul style="list-style-position: inside; line-height: 2;">
+            ${recommendations.map(r => `<li>${r}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+
+      // Draw chart
+      drawWeightChart(weightEntries);
+
+      // Update dashboard alert
+      if (Math.abs(gainPerDay) >= 1.0) {
+        const alertType = Math.abs(gainPerDay) >= 2.0 ? 'alert-danger' : 'alert-warning';
+        document.getElementById('dashWeightAlert').innerHTML = `
+          <div class="${alertType} mb-4">
+            <span style="font-size:24px;">${riskIcon}</span>
+            <div>
+              <strong>${riskLevel}</strong><br>
+              <span class="text-sm">
+                <span class="lang-ta">எடை அதிகரிப்பு: ${gainPerDay > 0 ? '+' : ''}${gainPerDay.toFixed(2)} kg/நாள்</span>
+                <span class="lang-en" style="display:none;">Weight gain: ${gainPerDay > 0 ? '+' : ''}${gainPerDay.toFixed(2)} kg/day</span>
+              </span>
+            </div>
+          </div>
+        `;
+      } else {
+        document.getElementById('dashWeightAlert').innerHTML = '';
+      }
+    }
+
+    function drawWeightChart(entries) {
+      const chart = document.getElementById('weightChart');
+      chart.innerHTML = '';
+      
+      if (entries.length === 0) {
+        chart.innerHTML = '<div class="text-center text-gray-500 py-12"><span class="lang-ta">தரவு இல்லை</span><span class="lang-en" style="display:none;">No data</span></div>';
+        return;
+      }
+
+      const weights = entries.map(e => e.weight);
+      const minWeight = Math.min(...weights) - 1;
+      const maxWeight = Math.max(...weights) + 1;
+      const range = maxWeight - minWeight;
+
+      entries.forEach((entry, i) => {
+        const x = (i / (entries.length - 1)) * 100;
+        const y = 100 - ((entry.weight - minWeight) / range * 100);
+        
+        const point = document.createElement('div');
+        point.className = 'weight-point';
+        point.style.left = x + '%';
+        point.style.top = y + '%';
+        point.title = `${entry.weight.toFixed(1)} kg - ${new Date(entry.timestamp).toLocaleDateString()}`;
+        chart.appendChild(point);
+
+        if (i > 0) {
+          const prevEntry = entries[i - 1];
+          const prevX = ((i - 1) / (entries.length - 1)) * 100;
+          const prevY = 100 - ((prevEntry.weight - minWeight) / range * 100);
+          
+          const line = document.createElement('div');
+          line.style.position = 'absolute';
+          line.style.left = prevX + '%';
+          line.style.top = prevY + '%';
+          const length = Math.sqrt(Math.pow(x - prevX, 2) + Math.pow(y - prevY, 2));
+          const angle = Math.atan2(y - prevY, x - prevX) * 180 / Math.PI;
+          line.style.width = length + '%';
+          line.style.height = '2px';
+          line.style.background = '#3B82F6';
+          line.style.transformOrigin = '0 0';
+          line.style.transform = `rotate(${angle}deg)`;
+          chart.appendChild(line);
+        }
+      });
+    }
+
+    // ==================== ENTRY ====================
+    function selectEntryType(type) {
+      currentEntryType = type;
+      document.querySelectorAll('.chip[data-type]').forEach(c => {
+        c.classList.toggle('active', c.dataset.type === type);
+      });
+    }
+
+    function checkBP() {
+      const sys = parseInt(document.getElementById('bpSystolic').value);
+      const dia = parseInt(document.getElementById('bpDiastolic').value);
+      const alert = document.getElementById('bpAlert');
+      
+      if (!sys || !dia) {
+        alert.style.display = 'none';
+        return;
+      }
+      
+      if (sys >= 180 || dia >= 110) {
+        alert.innerHTML = '<div class="alert alert-danger">🚨 <span class="lang-ta">மிக அதிகம்!</span><span class="lang-en" style="display:none;">Very high!</span></div>';
+        alert.style.display = '';
+      } else if (sys >= 140 || dia >= 90) {
+        alert.innerHTML = '<div class="alert alert-warning">⚠️ <span class="lang-ta">உயர்</span><span class="lang-en" style="display:none;">High</span></div>';
+        alert.style.display = '';
+      } else {
+        alert.innerHTML = '<div class="alert alert-success">✓ <span class="lang-ta">சாதாரண</span><span class="lang-en" style="display:none;">Normal</span></div>';
+        alert.style.display = '';
+      }
+    }
+
+    function submitEntry() {
+      const weight = parseFloat(document.getElementById('weightInput').value);
+      const sys = parseInt(document.getElementById('bpSystolic').value);
+      const dia = parseInt(document.getElementById('bpDiastolic').value);
+
+      if (!weight) {
+        showToast(currentLang === 'ta' ? 'எடை அவசியம்' : 'Weight required', 'error');
+        return;
+      }
+
+      const entry = {
+        id: Date.now(),
+        timestamp: new Date().toISOString(),
+        type: currentEntryType,
+        weight: weight,
+        bpSystolic: sys || 0,
+        bpDiastolic: dia || 0
+      };
+
+      allEntries.unshift(entry);
+      saveData();
+      showToast(currentLang === 'ta' ? 'பதிவு சேமிக்கப்பட்டது ✓' : 'Entry saved ✓', 'success');
+      
+      document.getElementById('weightInput').value = '';
+      document.getElementById('bpSystolic').value = '';
+      document.getElementById('bpDiastolic').value = '';
+      
+      updateDashboard();
+      runWeightAlgorithm();
+    }
+
+    // ==================== MEDICINES ====================
+    function showAddMedicineModal() {
+      document.getElementById('medicineModal').classList.add('open');
+    }
+
+    function saveMedicine() {
+      const name = document.getElementById('medicineName').value.trim();
+      const dosage = document.getElementById('medicineDosage').value.trim();
+      const frequency = document.getElementById('medicineFrequency').value;
+      const notes = document.getElementById('medicineNotes').value.trim();
+
+      if (!name || !dosage) {
+        showToast(currentLang === 'ta' ? 'பெயர் மற்றும் அளவு அவசியம்' : 'Name and dosage required', 'error');
+        return;
+      }
+
+      const times = [];
+      document.querySelectorAll('#medicineTimes input').forEach(input => {
+        if (input.value) times.push(input.value);
+      });
+
+      const medicine = {
+        id: Date.now(),
+        name,
+        dosage,
+        frequency,
+        times,
+        notes,
+        createdAt: new Date().toISOString()
+      };
+
+      medicines.push(medicine);
+      saveData();
+      closeModal('medicineModal');
+      renderMedicines();
+      showToast(currentLang === 'ta' ? 'மருந்து சேர்க்கப்பட்டது ✓' : 'Medicine added ✓', 'success');
+
+      document.getElementById('medicineName').value = '';
+      document.getElementById('medicineDosage').value = '';
+      document.getElementById('medicineNotes').value = '';
+    }
+
+    function renderMedicines() {
+      const list = document.getElementById('medicinesList');
+      if (medicines.length === 0) {
+        list.innerHTML = '<p class="text-center text-gray-500 py-12"><span class="lang-ta">மருந்துகள் சேர்க்கப்படவில்லை</span><span class="lang-en" style="display:none;">No medicines added</span></p>';
+        return;
+      }
+      
+      list.innerHTML = medicines.map(med => `
+        <div class="medicine-card" style="border-color: #8B5CF6;">
+          <div class="flex items-start justify-between mb-2">
+            <div class="flex-1">
+              <h4 class="font-bold text-lg mb-1">${med.name}</h4>
+              <p class="text-sm text-gray-600">${med.dosage} • ${med.frequency}</p>
+              ${med.times.length > 0 ? `<p class="text-xs text-gray-500 mt-1">${med.times.join(', ')}</p>` : ''}
+              ${med.notes ? `<p class="text-xs text-gray-600 mt-2">📝 ${med.notes}</p>` : ''}
+            </div>
+            <button class="btn btn-danger btn-sm" onclick="deleteMedicine(${med.id})" title="Delete">
+              🗑️
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function deleteMedicine(id) {
+      if (confirm(currentLang === 'ta' ? 'நீக்க விரும்புகிறீர்களா?' : 'Delete medicine?')) {
+        medicines = medicines.filter(m => m.id !== id);
+        saveData();
+        renderMedicines();
+        showToast(currentLang === 'ta' ? 'நீக்கப்பட்டது' : 'Deleted', 'success');
+      }
+    }
+
+    // ==================== WATER ====================
+    function checkWaterReset() {
+      const today = new Date().toDateString();
+      if (waterData.lastReset !== today) {
+        waterData.current = 0;
+        waterData.history = [];
+        waterData.lastReset = today;
+        saveData();
+      }
+    }
+
+    function addWater(amount) {
+      waterData.current += amount;
+      waterData.history.push({
+        amount,
+        time: new Date().toISOString()
+      });
+      updateWaterDisplay();
+      saveData();
+      
+      const pct = (waterData.current / waterData.limit) * 100;
+      if (pct >= 100) {
+        showToast(currentLang === 'ta' ? '🚨 வரம்பை அடைந்துவிட்டது!' : '🚨 Limit reached!', 'warning');
+      }
+    }
+
+    function addWaterCustom() {
+      const amount = parseInt(document.getElementById('customWaterInput').value);
+      if (amount > 0) {
+        addWater(amount);
+        document.getElementById('customWaterInput').value = '';
+      }
+    }
+
+    function resetWater() {
+      if (confirm(currentLang === 'ta' ? 'மீட்டமைக்க விரும்புகிறீர்களா?' : 'Reset water log?')) {
+        waterData.current = 0;
+        waterData.history = [];
+        updateWaterDisplay();
+        saveData();
+      }
+    }
+
+    function updateWaterDisplay() {
+      const pct = Math.min((waterData.current / waterData.limit) * 100, 100);
+      
+      document.getElementById('waterCurrent').textContent = waterData.current;
+      document.getElementById('waterLimit').textContent = waterData.limit;
+      document.getElementById('waterLevel').style.height = pct + '%';
+      document.getElementById('waterProgress').style.width = pct + '%';
+      
+      if (pct >= 100) {
+        document.getElementById('waterProgress').style.background = 'rgba(239,68,68,0.9)';
+      } else if (pct >= 90) {
+        document.getElementById('waterProgress').style.background = 'rgba(245,158,11,0.9)';
+      } else {
+        document.getElementById('waterProgress').style.background = 'rgba(255,255,255,0.9)';
+      }
+      
+      document.getElementById('dashWaterCurrent').textContent = waterData.current;
+      document.getElementById('dashWaterLimit').textContent = waterData.limit;
+      document.getElementById('dashWaterLevel').style.height = pct + '%';
+      document.getElementById('dashWaterProgress').style.width = pct + '%';
+      
+      const historyEl = document.getElementById('waterHistory');
+      if (waterData.history.length === 0) {
+        historyEl.innerHTML = '<p class="text-sm text-gray-500 text-center py-4"><span class="lang-ta">பதிவுகள் இல்லை</span><span class="lang-en" style="display:none;">No logs</span></p>';
+      } else {
+        historyEl.innerHTML = waterData.history.slice().reverse().map(h => {
+          const time = new Date(h.time).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+          return `<div class="flex items-center justify-between py-2 border-b border-gray-100">
+            <span class="text-sm">${time}</span>
+            <span class="font-bold text-blue-600">+${h.amount} ml</span>
+          </div>`;
+        }).join('');
+      }
+    }
+
+    // ==================== APPOINTMENTS ====================
+    function showAddAppointmentModal() {
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      document.getElementById('appointmentDate').value = tomorrow.toISOString().split('T')[0];
+      document.getElementById('appointmentTime').value = '10:00';
+      document.getElementById('appointmentModal').classList.add('open');
+    }
+
+    function saveAppointment() {
+      const type = document.getElementById('appointmentType').value;
+      const date = document.getElementById('appointmentDate').value;
+      const time = document.getElementById('appointmentTime').value;
+      const location = document.getElementById('appointmentLocation').value.trim();
+      const notes = document.getElementById('appointmentNotes').value.trim();
+
+      if (!date || !time) {
+        showToast(currentLang === 'ta' ? 'தேதி மற்றும் நேரம் அவசியம்' : 'Date and time required', 'error');
+        return;
+      }
+
+      const appointment = {
+        id: Date.now(),
+        type,
+        date,
+        time,
+        location,
+        notes,
+        createdAt: new Date().toISOString()
+      };
+
+      appointments.push(appointment);
+      saveData();
+      closeModal('appointmentModal');
+      renderAppointments();
+      showToast(currentLang === 'ta' ? 'அப்பாயின்ட்மெண்ட் சேர்க்கப்பட்டது ✓' : 'Appointment added ✓', 'success');
+
+      document.getElementById('appointmentLocation').value = '';
+      document.getElementById('appointmentNotes').value = '';
+    }
+
+    function renderAppointments() {
+      const list = document.getElementById('appointmentsList');
+      const upcoming = appointments
+        .filter(a => new Date(a.date + ' ' + a.time) >= new Date())
+        .sort((a, b) => new Date(a.date + ' ' + a.time) - new Date(b.date + ' ' + b.time));
+
+      if (upcoming.length === 0) {
+        list.innerHTML = '<p class="text-center text-gray-500 py-12"><span class="lang-ta">திட்டமிடப்பட்டவை இல்லை</span><span class="lang-en" style="display:none;">Nothing scheduled</span></p>';
+        return;
+      }
+      
+      list.innerHTML = upcoming.map(appt => {
+        const d = new Date(appt.date);
+        const dateStr = d.toLocaleDateString(currentLang === 'ta' ? 'ta-IN' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+        
+        const typeLabels = {
+          doctor: currentLang === 'ta' ? 'மருத்துவர்' : 'Doctor',
+          dialysis: currentLang === 'ta' ? 'டயாலிசிஸ்' : 'Dialysis',
+          lab: currentLang === 'ta' ? 'ஆய்வகம்' : 'Lab',
+          review: currentLang === 'ta' ? 'மதிப்பாய்வு' : 'Review'
+        };
+
+        return `
+          <div class="appointment-card">
+            <div class="flex items-start justify-between mb-2">
+              <div class="flex-1">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="badge badge-orange">${typeLabels[appt.type]}</span>
+                  <span class="text-sm text-gray-600">${dateStr} ${appt.time}</span>
+                </div>
+                ${appt.location ? `<p class="text-sm font-semibold mb-1">📍 ${appt.location}</p>` : ''}
+                ${appt.notes ? `<p class="text-xs text-gray-600">📝 ${appt.notes}</p>` : ''}
+              </div>
+              <button class="btn btn-danger btn-sm" onclick="deleteAppointment(${appt.id})" title="Delete">
+                🗑️
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function deleteAppointment(id) {
+      if (confirm(currentLang === 'ta' ? 'நீக்க விரும்புகிறீர்களா?' : 'Delete appointment?')) {
+        appointments = appointments.filter(a => a.id !== id);
+        saveData();
+        renderAppointments();
+        showToast(currentLang === 'ta' ? 'நீக்கப்பட்டது' : 'Deleted', 'success');
+      }
+    }
+
+    // ==================== ALARMS ====================
+    function showAddAlarmModal() {
+      document.getElementById('alarmTime').value = '07:00';
+      document.getElementById('alarmModal').classList.add('open');
+    }
+
+    function saveAlarm() {
+      const name = document.getElementById('alarmName').value.trim();
+      const time = document.getElementById('alarmTime').value;
+      const repeat = document.getElementById('alarmRepeat').value;
+
+      if (!name || !time) {
+        showToast(currentLang === 'ta' ? 'பெயர் மற்றும் நேரம் அவசியம்' : 'Name and time required', 'error');
+        return;
+      }
+
+      const alarm = {
+        id: Date.now(),
+        name,
+        time,
+        repeat,
+        enabled: true,
+        createdAt: new Date().toISOString()
+      };
+
+      customAlarms.push(alarm);
+      saveData();
+      closeModal('alarmModal');
+      renderAlarms();
+      showToast(currentLang === 'ta' ? 'அலாரம் சேர்க்கப்பட்டது ✓' : 'Alarm added ✓', 'success');
+
+      document.getElementById('alarmName').value = '';
+    }
+
+    function toggleAlarm(type) {
+      alarmsEnabled[type] = !alarmsEnabled[type];
+      const toggle = document.getElementById(`alarm${type.charAt(0).toUpperCase() + type.slice(1)}`);
+      toggle.classList.toggle('on', alarmsEnabled[type]);
+      saveData();
+    }
+
+    function renderAlarms() {
+      const list = document.getElementById('customAlarmsList');
+      if (customAlarms.length === 0) {
+        list.innerHTML = '<p class="text-center text-gray-500 py-6"><span class="lang-ta">அலாரங்கள் இல்லை</span><span class="lang-en" style="display:none;">No alarms</span></p>';
+        return;
+      }
+
+      list.innerHTML = customAlarms.map(alarm => `
+        <div class="alarm-card mb-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-3 flex-1">
+              <div class="text-2xl">⏰</div>
+              <div class="flex-1">
+                <div class="font-bold">${alarm.name}</div>
+                <div class="text-sm text-gray-500">${alarm.time} • ${alarm.repeat}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="toggle ${alarm.enabled ? 'on' : ''}" onclick="toggleCustomAlarm(${alarm.id})">
+                <div class="toggle-knob"></div>
+              </div>
+              <button class="btn btn-danger btn-sm" onclick="deleteAlarm(${alarm.id})" title="Delete">🗑️</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCustomAlarm(id) {
+      const alarm = customAlarms.find(a => a.id === id);
+      if (alarm) {
+        alarm.enabled = !alarm.enabled;
+        saveData();
+        renderAlarms();
+      }
+    }
+
+    function deleteAlarm(id) {
+      if (confirm(currentLang === 'ta' ? 'நீக்க விரும்புகிறீர்களா?' : 'Delete alarm?')) {
+        customAlarms = customAlarms.filter(a => a.id !== id);
+        saveData();
+        renderAlarms();
+        showToast(currentLang === 'ta' ? 'நீக்கப்பட்டது' : 'Deleted', 'success');
+      }
+    }
+
+    // ==================== DASHBOARD ====================
+    function updateDashboard() {
+      document.getElementById('statTotalEntries').textContent = allEntries.length;
+      document.getElementById('statMedAdherence').textContent = '95%';
+      document.getElementById('statAlerts').textContent = '0';
+      
+      updateWaterDisplay();
+
+      // Today's medicines
+      const dashMeds = document.getElementById('dashMedicines');
+      if (medicines.length === 0) {
+        dashMeds.innerHTML = '<p class="text-sm text-gray-500"><span class="lang-ta">மருந்துகள் இல்லை</span><span class="lang-en" style="display:none;">No medicines</span></p>';
+      } else {
+        dashMeds.innerHTML = medicines.slice(0, 3).map(med => `
+          <div class="text-sm py-2 border-b">
+            <strong>${med.name}</strong> ${med.dosage}
+          </div>
+        `).join('');
+      }
+
+      // Upcoming
+      const dashUpcoming = document.getElementById('dashUpcoming');
+      const next = appointments
+        .filter(a => new Date(a.date + ' ' + a.time) >= new Date())
+        .sort((a, b) => new Date(a.date + ' ' + a.time) - new Date(b.date + ' ' + b.time))[0];
+
+      if (next) {
+        const d = new Date(next.date);
+        const dateStr = d.toLocaleDateString(currentLang === 'ta' ? 'ta-IN' : 'en-GB', { day: 'numeric', month: 'short' });
+        dashUpcoming.innerHTML = `
+          <div class="text-sm">
+            <strong>${next.type}</strong><br>
+            ${dateStr} ${next.time}
+            ${next.location ? `<br>📍 ${next.location}` : ''}
+          </div>
+        `;
+      } else {
+        dashUpcoming.innerHTML = '<p class="text-sm text-gray-500"><span class="lang-ta">திட்டமிடப்பட்டவை இல்லை</span><span class="lang-en" style="display:none;">Nothing scheduled</span></p>';
+      }
+    }
+
+    // ==================== PROFILE ====================
+    function editProfile() {
+      document.getElementById('patientName').value = patientProfile.name;
+      document.getElementById('patientAge').value = patientProfile.age;
+      document.getElementById('patientGender').value = patientProfile.gender;
+      document.getElementById('patientWeight').value = patientProfile.weight;
+      document.getElementById('patientHeight').value = patientProfile.height;
+      document.getElementById('doctorName').value = patientProfile.doctor;
+      document.getElementById('hospitalName').value = patientProfile.hospital;
+      
+      document.getElementById('profileModal').classList.add('open');
+    }
+
+    function saveProfile() {
+      patientProfile.name = document.getElementById('patientName').value;
+      patientProfile.age = document.getElementById('patientAge').value;
+      patientProfile.gender = document.getElementById('patientGender').value;
+      patientProfile.weight = document.getElementById('patientWeight').value;
+      patientProfile.height = document.getElementById('patientHeight').value;
+      patientProfile.doctor = document.getElementById('doctorName').value;
+      patientProfile.hospital = document.getElementById('hospitalName').value;
+      
+      if (!patientProfile.name) {
+        showToast(currentLang === 'ta' ? 'பெயர் அவசியம்' : 'Name required', 'error');
+        return;
+      }
+      
+      saveData();
+      updateProfileDisplay();
+      closeModal('profileModal');
+      showToast(currentLang === 'ta' ? 'சேமிக்கப்பட்டது ✓' : 'Saved ✓', 'success');
+    }
+
+    function selectCKDStage(stage, el) {
+      patientProfile.ckdStage = stage;
+      el.parentElement.querySelectorAll('.chip').forEach(c => {
+        c.classList.toggle('active', c.dataset.stage === stage);
+      });
+    }
+
+    function selectDialysisType(type, el) {
+      patientProfile.dialysisType = type;
+      el.parentElement.querySelectorAll('.chip').forEach(c => {
+        c.classList.toggle('active', c.dataset.dialysis === type);
+      });
+    }
+
+    function updateProfileDisplay() {
+      document.getElementById('profileName').textContent = patientProfile.name || '-';
+      document.getElementById('profileAge').textContent = patientProfile.age ? 
+        (currentLang === 'ta' ? `${patientProfile.age} வயது` : `${patientProfile.age} years`) : '-';
+      document.getElementById('profileWeight').textContent = patientProfile.weight ? `${patientProfile.weight} kg` : '-';
+      document.getElementById('profileHeight').textContent = patientProfile.height ? `${patientProfile.height} cm` : '-';
+      document.getElementById('profileCKDStage').textContent = `Stage ${patientProfile.ckdStage}`;
+      
+      const dialysisMap = {
+        hd: currentLang === 'ta' ? 'ஹீமோடயாலிசிஸ்' : 'Hemodialysis',
+        pd: currentLang === 'ta' ? 'பெரிட்டோனியல்' : 'Peritoneal',
+        none: currentLang === 'ta' ? 'இல்லை' : 'None'
+      };
+      document.getElementById('profileDialysisType').textContent = dialysisMap[patientProfile.dialysisType];
+      
+      document.getElementById('profileDoctor').textContent = patientProfile.doctor || '-';
+      document.getElementById('profileHospital').textContent = patientProfile.hospital || '-';
+      
+      document.getElementById('profileAvatar').textContent = patientProfile.gender === 'female' ? '👩' : '👨';
+    }
+
+    // ==================== HISTORY ====================
+    function renderHistory() {
+      const list = document.getElementById('historyList');
+      let filtered = historyFilter === 'all' ? allEntries : allEntries.filter(e => e.type === historyFilter);
+      
+      if (filtered.length === 0) {
+        list.innerHTML = '<p class="text-center text-gray-500 py-16"><span class="lang-ta">பதிவுகள் இல்லை</span><span class="lang-en" style="display:none;">No entries</span></p>';
+        return;
+      }
+      
+      list.innerHTML = filtered.map(entry => {
+        const d = new Date(entry.timestamp);
+        const date = d.toLocaleDateString(currentLang === 'ta' ? 'ta-IN' : 'en-GB', { day: 'numeric', month: 'short' });
+        const time = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+        
+        return `
+          <div class="card card-compact mb-3">
+            <div class="flex items-center justify-between mb-2">
+              <span class="badge badge-blue">${entry.type}</span>
+              <span class="text-xs text-gray-500">${date} ${time}</span>
+            </div>
+            <div class="text-sm text-gray-600">
+              ${entry.weight ? `${entry.weight}kg` : ''} 
+              ${entry.bpSystolic ? `BP: ${entry.bpSystolic}/${entry.bpDiastolic}` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterHistory(filter, el) {
+      historyFilter = filter;
+      el.parentElement.querySelectorAll('.chip').forEach(c => {
+        c.classList.toggle('active', c.dataset.filter === filter);
+      });
+      renderHistory();
+    }
+
+    // ==================== MODAL ====================
+    function closeModal(modalId, event) {
+      if (event && event.target.classList.contains('modal-content')) return;
+      document.getElementById(modalId).classList.remove('open');
+    }
+
+    // ==================== STORAGE ====================
+    function saveData() {
+      try {
+        localStorage.setItem('kidneycare_profile', JSON.stringify(patientProfile));
+        localStorage.setItem('kidneycare_entries', JSON.stringify(allEntries));
+        localStorage.setItem('kidneycare_medicines', JSON.stringify(medicines));
+        localStorage.setItem('kidneycare_appointments', JSON.stringify(appointments));
+        localStorage.setItem('kidneycare_alarms', JSON.stringify(customAlarms));
+        localStorage.setItem('kidneycare_water', JSON.stringify(waterData));
+        localStorage.setItem('kidneycare_alarms_enabled', JSON.stringify(alarmsEnabled));
+      } catch (e) {
+        showToast(currentLang === 'ta' ? 'சேமிப்பில் பிழை' : 'Save error', 'error');
+      }
+    }
+
+    function loadData() {
+      try {
+        const profile = localStorage.getItem('kidneycare_profile');
+        if (profile) patientProfile = JSON.parse(profile);
+        
+        const entries = localStorage.getItem('kidneycare_entries');
+        if (entries) allEntries = JSON.parse(entries);
+        
+        const meds = localStorage.getItem('kidneycare_medicines');
+        if (meds) medicines = JSON.parse(meds);
+        
+        const appts = localStorage.getItem('kidneycare_appointments');
+        if (appts) appointments = JSON.parse(appts);
+        
+        const alarms = localStorage.getItem('kidneycare_alarms');
+        if (alarms) customAlarms = JSON.parse(alarms);
+        
+        const water = localStorage.getItem('kidneycare_water');
+        if (water) waterData = JSON.parse(water);
+        
+        const alarmsEn = localStorage.getItem('kidneycare_alarms_enabled');
+        if (alarmsEn) alarmsEnabled = JSON.parse(alarmsEn);
+        
+        updateProfileDisplay();
+      } catch (e) {
+        console.error('Load error:', e);
+      }
+    }
+
+    function exportData() {
+      const data = {
+        profile: patientProfile,
+        entries: allEntries,
+        medicines: medicines,
+        appointments: appointments,
+        alarms: customAlarms,
+        water: waterData,
+        exportDate: new Date().toISOString()
+      };
+      
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `kidney-care-${new Date().toISOString().split('T')[0]}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      
+      showToast(currentLang === 'ta' ? 'ஏற்றுமதி செய்யப்பட்டது ✓' : 'Exported ✓', 'success');
+    }
+
+    // ==================== TOAST ====================
+    function showToast(msg, type = 'success') {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.className = 'toast ' + type;
+      requestAnimationFrame(() => toast.classList.add('show'));
+      setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    // ==================== INIT ====================
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
